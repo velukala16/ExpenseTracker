@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track your Expense</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="addtransaction.css">
+</head>
+<body>
+    <div class="container">
+            <a href="profile.htm" class="profile">Profile</a>
+
+            <nav class="navlinks">
+                <a href="home.htm" >Dashboard</a>
+                <a href="addTransaction.html" class="active">Add Transaction</a>
+                <a href="transactions.html">Tranction History</a>
+                <a href="categories.html">Categories</a>
+                <a href="budget.html">Budget</a>
+                <a href="analytics.htm">Analytics</a>
+                <a href="reports.html">Reports</a>
+                <a href="goals.html">Goals</a>
+            </nav>
+
+            <nav class="setting">
+                <a href="settings.htm">Settings</a>
+            </nav>
+        </div>
+
+        <div class="transaction content-area">
+            <div class="page-header">
+                <h1>Add Transaction</h1>
+                <p id="status" class="form-status"></p>
+            </div>
+
+            <div class="transaction-card">
+                <form class="transaction-form">
+                    <label for="transactionType" id="amountLabel" style="font-size: 18px;color: #4b2e46;font-weight: 700;">Transaction Type</label>
+                    <div class="transaction-type-group">
+                        <br>
+                        <input type="radio" name="transactionType" id="saving" value="Saving" checked>
+                        <label for="saving">Saving</label>
+
+                        <input type="radio" name="transactionType" id="income" value="Income">
+                        <label for="income">Income</label>
+
+                        <input type="radio" name="transactionType" id="expense" value="Expense">
+                        <label for="expense">Expense</label>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field-group">
+                            <label for="amount" id="amountLabel">Amount</label>
+                            <input type="text" name="amount" id="amount" class="login-input">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="categories">Category</label>
+                            <div class="field-inline">
+                                <select name="categories" id="categories" class="login-input"></select>
+                                <button type="button" id="manageCategoriesBtn" class="button">Manage</button>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="date">Date</label>
+                            <input type="date" name="date" id="date" class="login-input">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="payment">Payment Method</label>
+                            <select name="payment" id="payment" class="login-input">
+                                <option value="upi" selected>UPI</option>
+                                <option value="account">Saving Account</option>
+                                <option value="cash">Cash</option>
+                                <option value="debitcard">Debit Card</option>
+                                <option value="creditcard">Credit Card</option>
+                                <option value="netbanking">Net Banking</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="notes">Note</label>
+                        <textarea name="notes" id="notes" class="login-input transaction-textarea"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="button" onclick="add()">Add</button>
+                        <button type="button" class="button" onclick="resetForm()">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div id="categoryModal" class="goal-modal" aria-hidden="true">
+            <div class="goal-modal-content">
+                <div class="goal-modal-header">
+                    <h3 id="categoryModalTitle">Manage Categories</h3>
+                    <button type="button" id="closeCategoryModal" class="button">Close</button>
+                </div>
+                <p id="categoryModalHint">Add or remove categories for the selected transaction type.</p>
+                <form id="categoryForm" class="category-form">
+                    <input type="text" id="newCategoryInput" placeholder="New category name" required>
+                    <button type="submit" class="button">Add Category</button>
+                </form>
+                <div id="customCategoryList" class="custom-category-list"></div>
+            </div>
+        </div>
+
+        <script src="forntend/auth.js"></script>
+        <script src="forntend/api.js"></script>
+        <script>requireAuth();</script>
+        <script src="forntend/app.js"></script>
+        <script src="forntend/addtransaction-utils.js"></script>
+        <script src="forntend/addtransaction.js"></script>
+</body>
+</html>

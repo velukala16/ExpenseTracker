@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track your Expense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container ">
+        <a href="profile.htm" class="profile">Profile</a>
+
+        <nav class="navlinks">
+            <a href="home.htm">Dashboard</a>
+            <a href="addTransaction.html">Add Transaction</a>
+            <a href="transactions.html">Tranction History</a>
+            <a href="categories.html">Categories</a>
+            <a href="budget.html">Budget</a>
+            <a href="analytics.htm">Analytics</a>
+            <a href="reports.html" class="active">Reports</a>
+            <a href="goals.html">Goals</a>
+        </nav>
+
+        <nav class="setting">
+            <a href="settings.htm">Settings</a>
+           
+        </nav>
+    </div>
+
+    <main class="content-area reports-page">
+        <div class="report-left-column">
+            <section class="transaction-card report-controls-card">
+                <h2>Reports</h2>
+                <div class="report-controls">
+                    <button class="report-type-btn active" data-type="daily">Daily Report</button>
+                    <button class="report-type-btn" data-type="weekly">Weekly Report</button>
+                    <button class="report-type-btn" data-type="monthly">Monthly Report</button>
+                    <button class="report-type-btn" data-type="yearly">Yearly Report</button>
+                </div>
+
+                <div class="report-date-picker">
+                    <label for="reportDate">Choose Date</label>
+                    <input type="date" id="reportDate">
+                </div>
+
+                <div class="report-actions">
+                    <button id="exportCsvBtn" class="button">Export CSV</button>
+                    <button id="exportPdfBtn" class="button">Export PDF</button>
+                </div>
+            </section>
+
+            <section class="transaction-card report-summary-card">
+                <h3 id="reportTitle">Daily Report</h3>
+                <p id="reportSummaryText" class="report-summary-text"></p>
+                <div class="report-summary-grid">
+                    <div class="report-summary-item">
+                        <span class="label">Income</span>
+                        <div id="reportIncome" class="report-value">₹0.00</div>
+                    </div>
+                    <div class="report-summary-item">
+                        <span class="label">Expense</span>
+                        <div id="reportExpense" class="report-value">₹0.00</div>
+                    </div>
+                    <div class="report-summary-item">
+                        <span class="label">Saving</span>
+                        <div id="reportSaving" class="report-value">₹0.00</div>
+                    </div>
+                    <div class="report-summary-item">
+                        <span class="label">Balance</span>
+                        <div id="reportBalance" class="report-value">₹0.00</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="transaction-card report-table-card">
+            <h3>Transactions</h3>
+            <div id="reportContent" class="report-table-wrapper"></div>
+        </section>
+    </main>
+
+    <script src="forntend/auth.js"></script>
+    <script src="forntend/api.js"></script>
+    <script>requireAuth();</script>
+    <script src="forntend/app.js"></script>
+    <script src="forntend/reports.js"></script>
+</body>
+</html>

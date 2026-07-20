@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track your Expense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container ">
+            <a href="profile.htm" class="profile">Profile</a>
+
+            <nav class="navlinks">
+                <a href="home.htm" >Dashboard</a>
+                <a href="addTransaction.html">Add Transaction</a>
+                <a href="transactions.html">Tranction History</a>
+                <a href="categories.html">Categories</a>
+                <a href="budget.html">Budget</a>
+                <a href="analytics.htm" class="active">Analytics</a>
+                <a href="reports.html">Reports</a>
+                <a href="goals.html">Goals</a>
+            </nav>
+
+            <nav class="setting">
+                <a href="settings.htm">Settings</a>
+               
+            </nav>
+        </div>
+
+        <div class="content-area">
+            <h1>Analytics</h1>
+            <div class="analytics-controls">
+                <button type="button" class="analytics-type-button active" data-type="all">All</button>
+                <button type="button" class="analytics-type-button" data-type="saving">Saving</button>
+                <button type="button" class="analytics-type-button" data-type="expense">Expense</button>
+                <button type="button" class="analytics-type-button" data-type="income">Income</button>
+            </div>
+            <div class="analytics-range-controls">
+                <button type="button" id="customRangeButton" class="analytics-type-button analytics-range-button">Custom Range</button>
+                <div id="rangePickerPanel" class="analytics-range-panel hidden">
+                    <label>
+                        From
+                        <input type="date" id="rangeStartDate">
+                    </label>
+                    <label>
+                        To
+                        <input type="date" id="rangeEndDate">
+                    </label>
+                    <button type="button" id="applyRangeButton" class="analytics-action-button">Apply</button>
+                    <button type="button" id="clearRangeButton" class="analytics-action-button secondary">Clear</button>
+                </div>
+                <p id="rangeStatusText" class="analytics-range-status">Showing all transactions</p>
+            </div>
+            <div id="analyticsGrid" class="analytics-grid"></div>
+        </div>
+
+        <script src="forntend/auth.js"></script>
+        <script src="forntend/api.js"></script>
+        <script>requireAuth();</script>
+        <script src="forntend/app.js"></script>
+        <script src="forntend/analytics.js"></script>
+</body>
+</html>

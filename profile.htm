@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track your Expense</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <div class="container ">
+        <a href="profile.htm" class="profile">Profile</a>
+
+        <nav class="navlinks">
+            <a href="home.htm">Dashboard</a>
+            <a href="addTransaction.html">Add Transaction</a>
+            <a href="transactions.html">Tranction History</a>
+            <a href="categories.html">Categories</a>
+            <a href="budget.html">Budget</a>
+            <a href="analytics.htm">Analytics</a>
+            <a href="reports.html">Reports</a>
+            <a href="goals.html">Goals</a>
+        </nav>
+
+        <nav class="setting">
+            <a href="settings.htm">Settings</a>
+        </nav>
+    </div>
+
+    <main class="content-area profile-page">
+        <section class="profile-panel">
+            <div class="profile-card">
+                <div class="profile-head">
+                    <div id="profileAvatar" class="profile-avatar">G</div>
+                    <div>
+                        <h1 id="profileName" class="profile-name">Guest User</h1>
+                        <p id="profileEmail" class="profile-email">Not available</p>
+                        <div id="profileProvider" class="profile-status">Local Account</div>
+                    </div>
+                </div>
+
+                <div class="profile-highlights">
+                    <div class="profile-meta-row">
+                        <span class="profile-meta-label">Account Type</span>
+                        <span class="profile-meta-value" id="displayProvider">Local Account</span>
+                    </div>
+                    <div class="profile-meta-row">
+                        <span class="profile-meta-label">Joined</span>
+                        <span class="profile-meta-value" id="displayJoined">Unknown</span>
+                    </div>
+                    <div class="profile-meta-row">
+                        <span class="profile-meta-label">Last Login</span>
+                        <span class="profile-meta-value" id="displayLastLogin">Unknown</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-section">
+                    <h2>About</h2>
+                    <button id="editProfileButton" class="button">Edit Profile</button>
+                </div>
+
+                <div class="profile-field">
+                    <label>Full Name</label>
+                    <span id="displayFullName">Guest User</span>
+                </div>
+                <div class="profile-field">
+                    <label>Email</label>
+                    <span id="displayEmail">Not available</span>
+                </div>
+                <div class="profile-field">
+                    <label>Phone</label>
+                    <span id="displayPhone">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Location</label>
+                    <span id="displayLocation">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Occupation</label>
+                    <span id="displayOccupation">Not set</span>
+                </div>
+                <div class="profile-field">
+                    <label>Bio</label>
+                    <span id="displayBio">No bio provided yet.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="profileModal" class="profile-modal hidden">
+        <div class="profile-modal-content">
+            <div class="profile-modal-header">
+                <div>
+                    <h2>Edit Profile</h2>
+                    <p class="profile-note">Update your personal information from the popup.</p>
+                </div>
+                <button id="closeProfileModal" class="modal-close-button" type="button">✕</button>
+            </div>
+
+            <form id="profileForm">
+                <div class="profile-grid">
+                    <div class="profile-input-row">
+                        <label for="inputFullName">Full Name</label>
+                        <input id="inputFullName" type="text" placeholder="Enter your full name">
+                    </div>
+                    <div class="profile-input-row">
+                        <label for="inputEmail">Email</label>
+                        <input id="inputEmail" type="email" placeholder="Enter your email">
+                    </div>
+                    <div class="profile-input-row">
+                        <label for="inputPhone">Phone</label>
+                        <input id="inputPhone" type="tel" placeholder="Enter your phone number">
+                    </div>
+                    <div class="profile-input-row">
+                        <label for="inputLocation">Location</label>
+                        <input id="inputLocation" type="text" placeholder="Enter your city or country">
+                    </div>
+                    <div class="profile-input-row">
+                        <label for="inputOccupation">Occupation</label>
+                        <input id="inputOccupation" type="text" placeholder="Enter your role or job title">
+                    </div>
+                    <div class="profile-input-row">
+                        <label for="inputProvider">Account Source</label>
+                        <input id="inputProvider" type="text" readonly>
+                    </div>
+                    <div class="profile-input-row" style="grid-column: span 2;">
+                        <label for="inputBio">Bio</label>
+                        <textarea id="inputBio" placeholder="Write a short introduction..."></textarea>
+                    </div>
+                </div>
+
+                <div class="profile-buttons">
+                    <button id="saveProfileButton" class="button" type="submit">Save Changes</button>
+                    <button id="cancelProfileButton" class="button " type="button">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="forntend/auth.js"></script>
+    <script src="forntend/api.js"></script>
+    <script>requireAuth();</script>
+    <script src="forntend/profile.js"></script>
+</body>
+</html>

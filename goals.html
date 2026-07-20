@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track your Expense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container ">
+            <a href="profile.htm" class="profile">Profile</a>
+
+            <nav class="navlinks">
+                <a href="home.htm">Dashboard</a>
+                <a href="addTransaction.html">Add Transaction</a>
+                <a href="transactions.html">Tranction History</a>
+                <a href="categories.html">Categories</a>
+                <a href="budget.html">Budget</a>
+                <a href="analytics.htm">Analytics</a>
+                <a href="reports.html">Reports</a>
+                <a href="goals.html" class="active">Goals</a>
+            </nav>
+
+            <nav class="setting">
+                <a href="settings.htm">Settings</a>
+             
+            </nav>
+        </div>
+
+        <main class="content-area goals-page">
+            <section class="transaction-card goals-list-card">
+                <div class="goals-header">
+                    <h2>Your Goals</h2>
+                    <button id="showGoalFormButton" class="button">Add Goal</button>
+                </div>
+
+                <div id="goalsList"></div>
+            </section>
+        </main>
+
+        <div id="goalModal" class="goal-modal" aria-hidden="true">
+            <div class="goal-modal-content">
+                <div class="goal-modal-header">
+                    <h3>Create a future goal</h3>
+                    <button type="button" id="closeGoalModal" class="button">Close</button>
+                </div>
+                <p>Add a goal for something you want to buy later, then every saving transaction in that category will count toward it.</p>
+                <form id="goalForm">
+                    <label for="goalName">Goal name</label>
+                    <input type="text" id="goalName" placeholder="Dream laptop" required>
+
+                    <label for="goalTarget">Target amount</label>
+                    <input type="number" id="goalTarget" min="1" step="0.01" placeholder="5000" required>
+
+                    <label for="goalCategory">Saving category</label>
+                    <input type="text" id="goalCategory" placeholder="future" required>
+
+                    <button type="submit" class="button">Add Goal</button>
+                </form>
+                <p id="goalStatus" class="goal-status"></p>
+            </div>
+        </div>
+
+        <div id="celebrationModal" class="celebration-modal" aria-hidden="true">
+            <div class="celebration-modal-content">
+                <h3>Congratulations!</h3>
+                <p id="celebrationMessage"></p>
+                <button id="closeCelebration" class="button">Close</button>
+            </div>
+        </div>
+
+        <script src="forntend/auth.js"></script>
+        <script src="forntend/api.js"></script>
+        <script>requireAuth();</script>
+        <script src="forntend/app.js"></script>
+        <script src="forntend/goals.js"></script>
+</body>
+</html>

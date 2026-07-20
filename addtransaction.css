@@ -1,0 +1,113 @@
+.transaction {
+    box-sizing: border-box;
+}
+
+.page-header {
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px;
+    color: #4b2e46;
+    font-size: 32px;
+}
+
+.form-status {
+    min-height: 24px;
+    margin: 0;
+    color: #6b3b72;
+    font-weight: 700;
+}
+
+.transaction-card {
+    background: rgb(240, 218, 245);
+    border: 2px solid lightgray;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 980px;
+    box-sizing: border-box;
+}
+
+.transaction-form {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+}
+
+.transaction-type-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.transaction-type-group input {
+    accent-color: #a03ec5;
+}
+
+.transaction-type-group label {
+    font-size: 18px;
+    color: #4b2e46;
+    font-weight: 700;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.field-group label {
+    font-size: 18px;
+    color: #4b2e46;
+    font-weight: 700;
+}
+
+.field-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+.field-inline .login-input,
+.field-inline select {
+    flex: 1 1 220px;
+    min-width: 220px;
+}
+
+.field-inline .button {
+    flex-shrink: 0;
+}
+
+.transaction-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

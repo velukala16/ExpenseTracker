@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track your Expense</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="transaction.css">
+</head>
+<body>
+    <div class="container ">
+            <a href="profile.htm" class="profile">Profile</a>
+
+            <nav class="navlinks">
+                <a href="home.htm" >Dashboard</a>
+                <a href="addTransaction.html">Add Transaction</a>
+                <a href="transactions.html" class="active">Tranction History</a>
+                <a href="categories.html">Categories</a>
+                <a href="budget.html">Budget</a>
+                <a href="analytics.htm">Analytics</a>
+                <a href="reports.html">Reports</a>
+                <a href="goals.html">Goals</a>
+            </nav>
+
+            <nav class="setting">
+                <a href="settings.htm">Settings</a>
+           
+            </nav>
+        </div>
+
+        <div class="first content-area">
+            <div class="recent transction">
+                <h1>Transaction History</h1>
+                <div id="transactionList" class="transaction-list"></div>
+                <div id="transactionNotice" style="margin-top: 16px; color: #444;"></div>
+            </div>
+        </div>
+
+        <script src="forntend/auth.js"></script>
+        <script src="forntend/api.js"></script>
+        <script>requireAuth();</script>
+        <script src="forntend/app.js"></script>
+</body>
+</html>

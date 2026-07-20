@@ -1,0 +1,58 @@
+body {
+    overflow-x: hidden;
+}
+
+.first {
+    margin-left: 260px;
+    padding: 20px;
+    min-height: 100vh;
+    max-width: calc(100% - 300px);
+}
+
+.stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.show {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: rgb(240, 218, 245);
+    min-width: 220px;
+    height: 120px;
+    border: 2px solid lightgray;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.show h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.show p {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.recent {
+    width: 100%;
+    margin-top: 28px;
+}
+
+.transaction-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.transaction-list > .transaction-card {
+    margin-bottom: 0;
+}
+

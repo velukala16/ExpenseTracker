@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track your Expense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+        <div class="login-box">
+            <form id="registerForm">
+                
+                <h1 class="login-title">Create Account</h1> 
+                <p class="login-message" id="registerMessage"></p> 
+
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="Your full name" class="login-input">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email address</label>
+                    <input type="email" id="registerEmail" placeholder="name@example.com" class="login-input">
+                </div>
+                <div class="form-group password-field">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password" class="login-input">
+                    <button type="button" class="show-password-toggle" data-target="registerPassword">Show</button>
+                </div>
+                <div class="form-group password-field">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Confirm password" class="login-input">
+                    <button type="button" class="show-password-toggle" data-target="registerConfirmPassword">Show</button>
+                </div>
+                <button class="button login-btn" type="submit">Register</button>
+                <p style="text-align: center;">If already a user,<a href="login.htm">Login in</a></p>
+            </form>
+        </div>
+        <script src="forntend/auth.js"></script>
+        <script src="forntend/api.js"></script>
+        <script src="forntend/register.js"></script>
+</body>
+</html>
